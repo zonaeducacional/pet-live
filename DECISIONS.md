@@ -30,3 +30,12 @@
   desenhados pelo Flutter. As opções extras são coelho, capivara e raposa.
 - Cada adoção guarda a espécie e os cuidados. Se o save contém uma
   ilustração da versão inicial, o app continua exibindo esse retrato.
+
+## Vida no habitat
+
+- Os retratos em papel recortado e os fundos receberam arquivos WebP
+  separados. As animações transformam o personagem sobre o fundo estático.
+- A evolução usa cuidados feitos pela pessoa durante o jogo. Dormir e
+  acordar não contam para passar de fase.
+- A faixa MP3 veio da pessoa usuária. A música é local, a 15% do volume do
+  player, e não toca fora do app.

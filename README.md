@@ -1,8 +1,9 @@
 # Retrato Pet
 
 Jogo Android offline para adotar um bichinho ilustrado, escolher o nome e
-fazer carinho no Cantinho da Janela. A galeria de adoção está descrita no
-[Spec Kit](specs/002-galeria/spec.md).
+cuidar dele em seu habitat de colagem. Carinho, alimentação e brincadeira
+contam para a evolução de filhote até adulto.
+[Spec Kit](specs/003-cantinho-vivo/spec.md).
 
 ## Rodar
 

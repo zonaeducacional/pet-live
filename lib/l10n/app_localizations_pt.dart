@@ -100,4 +100,89 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fox => 'Raposa';
+
+  @override
+  String get feed => 'Alimentar';
+
+  @override
+  String get play => 'Brincar';
+
+  @override
+  String get sleep => 'Dormir';
+
+  @override
+  String get wake => 'Acordar';
+
+  @override
+  String get fed => 'Comida no potinho!';
+
+  @override
+  String get played => 'Hora da brincadeira!';
+
+  @override
+  String get sleeping => 'Descansando no cantinho.';
+
+  @override
+  String get awake => 'Acordou!';
+
+  @override
+  String get baby => 'Filhote';
+
+  @override
+  String get young => 'Jovem';
+
+  @override
+  String get adult => 'Adulto';
+
+  @override
+  String evolution(int points, int goal) {
+    return '$points de $goal cuidados para evoluir';
+  }
+
+  @override
+  String get grown => 'Chegou à fase adulta!';
+
+  @override
+  String levelUp(Object stage) {
+    return 'Nova fase: $stage!';
+  }
+
+  @override
+  String get backyard => 'Quintal brasileiro';
+
+  @override
+  String get woodland => 'Clareira entre árvores';
+
+  @override
+  String get coop => 'Quintal do galinheiro';
+
+  @override
+  String get rainforest => 'Floresta brasileira';
+
+  @override
+  String get kalahari => 'Clareira do Kalahari';
+
+  @override
+  String get bamboo => 'Bosque de bambu';
+
+  @override
+  String get canopy => 'Copa da floresta';
+
+  @override
+  String get meadow => 'Prado florido';
+
+  @override
+  String get wetland => 'Margem do Pantanal';
+
+  @override
+  String get autumn => 'Bosque de outono';
+
+  @override
+  String get musicOn => 'Ligar música';
+
+  @override
+  String get musicOff => 'Silenciar música';
+
+  @override
+  String get musicUnavailable => 'Música indisponível';
 }

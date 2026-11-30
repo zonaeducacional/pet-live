@@ -8,6 +8,8 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'pet_portrait.dart';
+import 'pet_scene.dart';
+import 'background_music.dart';
 import 'l10n/app_localizations.dart';
 import 'pet_store.dart';
 
@@ -61,7 +63,7 @@ class _PetScreenState extends State<PetScreen> {
   Species? _selection;
   bool _busy = true;
   bool _storageError = false;
-  int _careCount = 0;
+  (PetAction, int)? _reaction;
 
   AppLocalizations get strings => AppLocalizations.of(context)!;
 
@@ -129,16 +131,35 @@ class _PetScreenState extends State<PetScreen> {
     }, strings.storageError);
   }
 
-  Future<void> _care() => _run(() async {
-    final pet = _pet!.caredAt(DateTime.now());
+  Future<void> _act(PetAction action) => _run(() async {
+    final before = _pet!;
+    final pet = before.act(action, DateTime.now());
+    if (identical(before, pet)) return;
     await _store!.save(pet);
     if (!mounted) return;
     setState(() {
       _pet = pet;
-      _careCount++;
+      _reaction = (action, (_reaction?.$2 ?? 0) + 1);
     });
-    _message(strings.cared);
+    if (pet.stage != before.stage) {
+      _message(strings.levelUp(_stageLabel(pet.stage)));
+    }
   }, strings.storageError);
+
+  String _stageLabel(LifeStage stage) => switch (stage) {
+    LifeStage.baby => strings.baby,
+    LifeStage.young => strings.young,
+    LifeStage.adult => strings.adult,
+  };
+
+  String _activityLabel(PetAction? action) => switch (action) {
+    PetAction.care => strings.cared,
+    PetAction.feed => strings.fed,
+    PetAction.play => strings.played,
+    PetAction.sleep => strings.sleeping,
+    PetAction.wake => strings.awake,
+    null => strings.firstCare,
+  };
 
   Future<void> _remove() async {
     if (_busy) return;
@@ -166,7 +187,7 @@ class _PetScreenState extends State<PetScreen> {
         setState(() {
           _pet = null;
           _selection = null;
-          _careCount = 0;
+          _reaction = null;
         });
       }
     }, strings.storageError);
@@ -188,6 +209,7 @@ class _PetScreenState extends State<PetScreen> {
             strings.title,
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
+          actions: const [BackgroundMusic()],
           leading: _selection != null
               ? IconButton(
                   tooltip: strings.edit,
@@ -296,7 +318,7 @@ class _PetScreenState extends State<PetScreen> {
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
         child: Column(
           children: [
-            SizedBox(height: 96, child: PetPortrait(species: species)),
+            _habitatPreview(species),
             const SizedBox(height: 4),
             Text(
               species.label(strings),
@@ -309,13 +331,33 @@ class _PetScreenState extends State<PetScreen> {
     ),
   );
 
+  Widget _habitatPreview(Species species) => ClipRRect(
+    borderRadius: BorderRadius.circular(12),
+    child: AspectRatio(
+      aspectRatio: 1.45,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          SpeciesHabitat(species: species),
+          Align(
+            alignment: const Alignment(0, .8),
+            child: FractionallySizedBox(
+              heightFactor: .85,
+              child: PetPortrait(species: species),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
   List<Widget> _preview(Species species) => [
     _heading(species.label(strings)),
     const SizedBox(height: 20),
     Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 260),
-        child: PetPortrait(species: species),
+        child: _habitatPreview(species),
       ),
     ),
     const SizedBox(height: 16),
@@ -345,9 +387,22 @@ class _PetScreenState extends State<PetScreen> {
   List<Widget> _home(Pet pet) {
     final care = pet.lastCare?.toLocal();
     final localizations = MaterialLocalizations.of(context);
+    final stage = pet.stage;
+    final nextGoal = stage.nextGoal;
+    final activity = _activityLabel(pet.lastAction);
+
+    Widget action(String label, IconData icon, PetAction value) =>
+        FilledButton.tonalIcon(
+          onPressed: _busy || (pet.sleeping && value != PetAction.wake)
+              ? null
+              : () => _act(value),
+          label: Text(label),
+          icon: Icon(icon),
+        );
+
     return [
       Text(
-        strings.habitat,
+        pet.species.habitatLabel(strings),
         style: const TextStyle(
           color: _leaf,
           fontWeight: FontWeight.w700,
@@ -356,90 +411,60 @@ class _PetScreenState extends State<PetScreen> {
       ),
       const SizedBox(height: 6),
       _heading(pet.name),
-      const SizedBox(height: 18),
-      DecoratedBox(
-        decoration: BoxDecoration(
-          color: const Color(0xffdbe6d4),
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              const _HabitatWindow(),
-              const SizedBox(height: 8),
-              Semantics(
-                label: strings.care,
-                button: true,
-                child: GestureDetector(
-                  onTap: _busy ? null : _care,
-                  child: TweenAnimationBuilder<double>(
-                    key: ValueKey(_careCount),
-                    tween: Tween(begin: _careCount == 0 ? 1 : .95, end: 1),
-                    duration: const Duration(milliseconds: 420),
-                    curve: Curves.easeOutBack,
-                    builder: (context, scale, child) =>
-                        Transform.scale(scale: scale, child: child),
-                    child: PetPortrait(
-                      species: pet.species,
-                      previousArt: pet.art,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+      const SizedBox(height: 12),
+      PetScene(
+        pet: pet,
+        reaction: _reaction,
+        onTap: _busy || pet.sleeping ? null : () => _act(PetAction.care),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Semantics(
+          liveRegion: true,
+          child: Text(
+            activity,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
       ),
-      const SizedBox(height: 18),
-      _button(strings.care, Icons.favorite_border_rounded, _care),
-      const SizedBox(height: 12),
-      Text(
-        care == null
-            ? strings.firstCare
-            : strings.lastCare(
-                localizations.formatCompactDate(care),
-                localizations.formatTimeOfDay(TimeOfDay.fromDateTime(care)),
-              ),
-        textAlign: TextAlign.center,
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          action(strings.care, Icons.favorite_border_rounded, PetAction.care),
+          action(strings.feed, Icons.restaurant_rounded, PetAction.feed),
+          action(strings.play, Icons.sports_baseball_outlined, PetAction.play),
+          if (pet.sleeping)
+            action(strings.wake, Icons.wb_sunny_outlined, PetAction.wake)
+          else
+            action(strings.sleep, Icons.bedtime_outlined, PetAction.sleep),
+        ],
       ),
       const SizedBox(height: 18),
+      Text(_stageLabel(stage), style: Theme.of(context).textTheme.titleMedium),
+      const SizedBox(height: 5),
+      if (nextGoal != null) ...[
+        Text(strings.evolution(pet.carePoints, nextGoal)),
+        const SizedBox(height: 6),
+        LinearProgressIndicator(value: pet.carePoints / nextGoal),
+      ] else
+        Text(strings.grown),
+      if (care != null) ...[
+        const SizedBox(height: 12),
+        Text(
+          strings.lastCare(
+            localizations.formatCompactDate(care),
+            localizations.formatTimeOfDay(TimeOfDay.fromDateTime(care)),
+          ),
+        ),
+      ],
+      const SizedBox(height: 14),
       TextButton(
         onPressed: _busy ? null : _remove,
         child: Text(strings.remove),
       ),
     ];
-  }
-}
-
-class _HabitatWindow extends StatelessWidget {
-  const _HabitatWindow();
-
-  @override
-  Widget build(BuildContext context) {
-    const frame = Color(0xff789782);
-    return Container(
-      width: 116,
-      height: 48,
-      decoration: BoxDecoration(
-        color: const Color(0xffeef4db),
-        border: Border.all(color: frame, width: 3),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          const Align(
-            alignment: Alignment(-.55, -.08),
-            child: Icon(Icons.wb_sunny_rounded, color: _clay, size: 24),
-          ),
-          const Align(
-            alignment: Alignment(.55, .75),
-            child: Icon(Icons.park_rounded, color: _leaf, size: 22),
-          ),
-          Container(width: 3, color: frame),
-        ],
-      ),
-    );
   }
 }

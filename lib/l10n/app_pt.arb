@@ -28,5 +28,42 @@
   "monkey": "Macaquinho",
   "rabbit": "Coelho",
   "capybara": "Capivara",
-  "fox": "Raposa"
+  "fox": "Raposa",
+  "feed": "Alimentar",
+  "play": "Brincar",
+  "sleep": "Dormir",
+  "wake": "Acordar",
+  "fed": "Comida no potinho!",
+  "played": "Hora da brincadeira!",
+  "sleeping": "Descansando no cantinho.",
+  "awake": "Acordou!",
+  "baby": "Filhote",
+  "young": "Jovem",
+  "adult": "Adulto",
+  "evolution": "{points} de {goal} cuidados para evoluir",
+  "grown": "Chegou à fase adulta!",
+  "levelUp": "Nova fase: {stage}!",
+  "backyard": "Quintal brasileiro",
+  "woodland": "Clareira entre árvores",
+  "coop": "Quintal do galinheiro",
+  "rainforest": "Floresta brasileira",
+  "kalahari": "Clareira do Kalahari",
+  "bamboo": "Bosque de bambu",
+  "canopy": "Copa da floresta",
+  "meadow": "Prado florido",
+  "wetland": "Margem do Pantanal",
+  "autumn": "Bosque de outono",
+  "@evolution": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "musicOn": "Ligar música",
+  "musicOff": "Silenciar música",
+  "musicUnavailable": "Música indisponível"
 }

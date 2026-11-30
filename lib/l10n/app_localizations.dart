@@ -268,6 +268,168 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Raposa'**
   String get fox;
+
+  /// No description provided for @feed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alimentar'**
+  String get feed;
+
+  /// No description provided for @play.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brincar'**
+  String get play;
+
+  /// No description provided for @sleep.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dormir'**
+  String get sleep;
+
+  /// No description provided for @wake.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acordar'**
+  String get wake;
+
+  /// No description provided for @fed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comida no potinho!'**
+  String get fed;
+
+  /// No description provided for @played.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hora da brincadeira!'**
+  String get played;
+
+  /// No description provided for @sleeping.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descansando no cantinho.'**
+  String get sleeping;
+
+  /// No description provided for @awake.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acordou!'**
+  String get awake;
+
+  /// No description provided for @baby.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filhote'**
+  String get baby;
+
+  /// No description provided for @young.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jovem'**
+  String get young;
+
+  /// No description provided for @adult.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adulto'**
+  String get adult;
+
+  /// No description provided for @evolution.
+  ///
+  /// In pt, this message translates to:
+  /// **'{points} de {goal} cuidados para evoluir'**
+  String evolution(int points, int goal);
+
+  /// No description provided for @grown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chegou à fase adulta!'**
+  String get grown;
+
+  /// No description provided for @levelUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova fase: {stage}!'**
+  String levelUp(Object stage);
+
+  /// No description provided for @backyard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quintal brasileiro'**
+  String get backyard;
+
+  /// No description provided for @woodland.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clareira entre árvores'**
+  String get woodland;
+
+  /// No description provided for @coop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quintal do galinheiro'**
+  String get coop;
+
+  /// No description provided for @rainforest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Floresta brasileira'**
+  String get rainforest;
+
+  /// No description provided for @kalahari.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clareira do Kalahari'**
+  String get kalahari;
+
+  /// No description provided for @bamboo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bosque de bambu'**
+  String get bamboo;
+
+  /// No description provided for @canopy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copa da floresta'**
+  String get canopy;
+
+  /// No description provided for @meadow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Prado florido'**
+  String get meadow;
+
+  /// No description provided for @wetland.
+  ///
+  /// In pt, this message translates to:
+  /// **'Margem do Pantanal'**
+  String get wetland;
+
+  /// No description provided for @autumn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bosque de outono'**
+  String get autumn;
+
+  /// No description provided for @musicOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligar música'**
+  String get musicOn;
+
+  /// No description provided for @musicOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Silenciar música'**
+  String get musicOff;
+
+  /// No description provided for @musicUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música indisponível'**
+  String get musicUnavailable;
 }
 
 class _AppLocalizationsDelegate

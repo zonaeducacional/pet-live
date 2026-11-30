@@ -30,7 +30,7 @@ void main() {
       );
       final original = (await store.load())!;
       expect(original.art, pet.art);
-      await store.save(original.caredAt(care));
+      await store.save(original.act(PetAction.care, care));
 
       final restored = (await PetStore(directory).load())!;
       expect(restored.name, pet.name);
@@ -39,6 +39,22 @@ void main() {
       expect(restored.lastCare, care);
     },
   );
+
+  test('Care evolves the pet and rest cannot add points', () async {
+    var pet = const Pet(name: 'Tico', species: Species.dog);
+    final now = DateTime.utc(2026, 11, 30);
+    for (var count = 0; count < 16; count++) {
+      pet = pet.act(PetAction.play, now);
+    }
+    expect(pet.stage, LifeStage.adult);
+    expect(pet.carePoints, 15);
+    pet = pet.act(PetAction.sleep, now);
+    expect(pet.act(PetAction.feed, now), same(pet));
+    await store.save(pet);
+    final restored = (await store.load())!;
+    expect(restored.sleeping, isTrue);
+    expect(restored.stage, LifeStage.adult);
+  });
 
   test(
     'Abandoned writes are cleaned up and removal clears local data',
