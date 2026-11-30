@@ -104,62 +104,14 @@ abstract class AppLocalizations {
   /// No description provided for @welcome.
   ///
   /// In pt, this message translates to:
-  /// **'Seu bichinho, em desenho'**
+  /// **'Escolha seu bichinho'**
   String get welcome;
 
   /// No description provided for @intro.
   ///
   /// In pt, this message translates to:
-  /// **'Escolha uma foto de um cão ou gato e prepare um cantinho para ele.'**
+  /// **'Toque em um bichinho para adotá-lo.'**
   String get intro;
-
-  /// No description provided for @pick.
-  ///
-  /// In pt, this message translates to:
-  /// **'Escolher da galeria'**
-  String get pick;
-
-  /// No description provided for @privacy.
-  ///
-  /// In pt, this message translates to:
-  /// **'A ilustração e os cuidados ficam neste aparelho.'**
-  String get privacy;
-
-  /// No description provided for @crop.
-  ///
-  /// In pt, this message translates to:
-  /// **'Enquadre seu bichinho'**
-  String get crop;
-
-  /// No description provided for @cropHelp.
-  ///
-  /// In pt, this message translates to:
-  /// **'Aproxime e mova a foto para deixar o bichinho dentro do quadrado.'**
-  String get cropHelp;
-
-  /// No description provided for @zoom.
-  ///
-  /// In pt, this message translates to:
-  /// **'Aproximação'**
-  String get zoom;
-
-  /// No description provided for @horizontal.
-  ///
-  /// In pt, this message translates to:
-  /// **'Posição horizontal'**
-  String get horizontal;
-
-  /// No description provided for @vertical.
-  ///
-  /// In pt, this message translates to:
-  /// **'Posição vertical'**
-  String get vertical;
-
-  /// No description provided for @make.
-  ///
-  /// In pt, this message translates to:
-  /// **'Gerar desenho'**
-  String get make;
 
   /// No description provided for @preview.
   ///
@@ -182,7 +134,7 @@ abstract class AppLocalizations {
   /// No description provided for @dog.
   ///
   /// In pt, this message translates to:
-  /// **'Cão'**
+  /// **'Caramelo brasileiro'**
   String get dog;
 
   /// No description provided for @cat.
@@ -200,7 +152,7 @@ abstract class AppLocalizations {
   /// No description provided for @edit.
   ///
   /// In pt, this message translates to:
-  /// **'Ajustar enquadramento'**
+  /// **'Voltar à galeria'**
   String get edit;
 
   /// No description provided for @habitat.
@@ -242,7 +194,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirm.
   ///
   /// In pt, this message translates to:
-  /// **'A ilustração e os cuidados deste bichinho serão apagados do app.'**
+  /// **'O bichinho e os cuidados salvos serão apagados deste aparelho.'**
   String get confirm;
 
   /// No description provided for @cancel.
@@ -250,18 +202,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Cancelar'**
   String get cancel;
-
-  /// No description provided for @photoError.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível abrir esta foto. Escolha outra.'**
-  String get photoError;
-
-  /// No description provided for @drawError.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível gerar o desenho. Tente novamente.'**
-  String get drawError;
 
   /// No description provided for @storageError.
   ///
@@ -274,6 +214,60 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Tentar novamente'**
   String get retry;
+
+  /// No description provided for @bird.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passarinho'**
+  String get bird;
+
+  /// No description provided for @hen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Galinha'**
+  String get hen;
+
+  /// No description provided for @jaguar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Onça'**
+  String get jaguar;
+
+  /// No description provided for @meerkat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suricato'**
+  String get meerkat;
+
+  /// No description provided for @panda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Panda'**
+  String get panda;
+
+  /// No description provided for @monkey.
+  ///
+  /// In pt, this message translates to:
+  /// **'Macaquinho'**
+  String get monkey;
+
+  /// No description provided for @rabbit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Coelho'**
+  String get rabbit;
+
+  /// No description provided for @capybara.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capivara'**
+  String get capybara;
+
+  /// No description provided for @fox.
+  ///
+  /// In pt, this message translates to:
+  /// **'Raposa'**
+  String get fox;
 }
 
 class _AppLocalizationsDelegate

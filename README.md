@@ -1,8 +1,8 @@
 # Retrato Pet
 
-MVP Android de um bichinho criado a partir de uma foto, com ilustração
-gerada no aparelho e carinho salvo localmente. A especificação está em
-[Primeiro bichinho](specs/001-primeiro-pet/spec.md).
+Jogo Android offline para adotar um bichinho ilustrado, escolher o nome e
+fazer carinho no Cantinho da Janela. A galeria de adoção está descrita no
+[Spec Kit](specs/002-galeria/spec.md).
 
 ## Rodar
 
@@ -15,5 +15,5 @@ gerada no aparelho e carinho salvo localmente. A especificação está em
 O APK gerado usa a chave local de depuração para instalações de teste.
 
 Para verificar o código, rode `flutter analyze` e `flutter test`.
-O roteiro de galeria, modo avião e reconhecimento está em
+O roteiro de adoção em modo avião está em
 [TESTES_MANUAIS.md](docs/TESTES_MANUAIS.md).

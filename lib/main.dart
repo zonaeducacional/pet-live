@@ -2,14 +2,12 @@ import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'imaging.dart';
+import 'pet_portrait.dart';
 import 'l10n/app_localizations.dart';
 import 'pet_store.dart';
 
@@ -56,15 +54,11 @@ class PetScreen extends StatefulWidget {
 
 class _PetScreenState extends State<PetScreen> {
   static const _platform = MethodChannel('pet_virtual/storage');
-  final _picker = ImagePicker();
   final _name = TextEditingController();
   final _form = GlobalKey<FormState>();
   PetStore? _store;
   Pet? _pet;
-  PreparedPhoto? _photo;
-  Uint8List? _art;
-  Species _species = Species.dog;
-  Framing _frame = (zoom: 1, x: .5, y: .5);
+  Species? _selection;
   bool _busy = true;
   bool _storageError = false;
   int _careCount = 0;
@@ -100,21 +94,6 @@ class _PetScreenState extends State<PetScreen> {
     } catch (_) {
       if (mounted) setState(() => _storageError = true);
     }
-    if (Platform.isAndroid && !_storageError) {
-      try {
-        final restored = await _picker.retrieveLostData();
-        for (final file in restored.files ?? <XFile>[]) {
-          if (_pet == null && _photo == null && mounted) {
-            await _readPhoto(file);
-          } else {
-            await _discardPickerCopy(file);
-          }
-        }
-        if (restored.exception != null && mounted) _message(strings.photoError);
-      } catch (_) {
-        if (mounted) _message(strings.photoError);
-      }
-    }
     if (mounted) setState(() => _busy = false);
   }
 
@@ -136,45 +115,15 @@ class _PetScreenState extends State<PetScreen> {
     }
   }
 
-  Future<void> _discardPickerCopy(XFile file) =>
-      _platform.invokeMethod<void>('discardPickerCopy', file.path);
-
-  Future<void> _readPhoto(XFile file) async {
-    try {
-      if (await file.length() > 30 * 1024 * 1024) {
-        throw const FormatException('Photo too large');
-      }
-      final photo = await compute(normalizePhoto, await file.readAsBytes());
-      if (!mounted) return;
-      setState(() {
-        _photo = photo;
-        _frame = (zoom: 1, x: .5, y: .5);
-      });
-    } finally {
-      await _discardPickerCopy(file);
-    }
-  }
-
-  Future<void> _pick() => _run(() async {
-    final file = await _picker.pickImage(source: ImageSource.gallery);
-    if (file != null) await _readPhoto(file);
-  }, strings.photoError);
-
-  Future<void> _draw() => _run(() async {
-    final art = await compute(drawPet, (photo: _photo!, frame: _frame));
-    if (mounted) setState(() => _art = art);
-  }, strings.drawError);
-
   Future<void> _arrive() async {
     if (!_form.currentState!.validate()) return;
     await _run(() async {
-      final pet = Pet(name: _name.text.trim(), species: _species, art: _art!);
+      final pet = Pet(name: _name.text.trim(), species: _selection!);
       await _store!.save(pet);
       if (!mounted) return;
       setState(() {
         _pet = pet;
-        _photo = null;
-        _art = null;
+        _selection = null;
         _name.clear();
       });
     }, strings.storageError);
@@ -216,7 +165,7 @@ class _PetScreenState extends State<PetScreen> {
       if (mounted) {
         setState(() {
           _pet = null;
-          _species = Species.dog;
+          _selection = null;
           _careCount = 0;
         });
       }
@@ -226,64 +175,59 @@ class _PetScreenState extends State<PetScreen> {
   @override
   Widget build(BuildContext context) {
     final pet = _pet;
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: _cream,
-        title: Text(
-          strings.title,
-          style: const TextStyle(fontWeight: FontWeight.w800),
+    final selected = _selection;
+    return PopScope(
+      canPop: selected == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && selected != null && !_busy) _backToGallery();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: _cream,
+          title: Text(
+            strings.title,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          leading: _selection != null
+              ? IconButton(
+                  tooltip: strings.edit,
+                  icon: const BackButtonIcon(),
+                  onPressed: _busy ? null : _backToGallery,
+                )
+              : const Icon(Icons.pets_rounded, color: _clay),
         ),
-        leading: _photo != null
-            ? BackButton(
-                onPressed: _busy
-                    ? null
-                    : () {
-                        setState(() {
-                          if (_art != null) {
-                            _art = null;
-                          } else {
-                            _photo = null;
-                            _name.clear();
-                            _species = Species.dog;
-                          }
-                        });
-                      },
-              )
-            : const Icon(Icons.pets_rounded, color: _clay),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (_busy) const LinearProgressIndicator(),
-            Expanded(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 500),
-                  child: ListView(
-                    key: ValueKey((_photo != null, _art != null, pet != null)),
-                    padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
-                    children: _storageError
-                        ? [
-                            Text(strings.storageError),
-                            FilledButton(
-                              onPressed: _busy ? null : _load,
-                              child: Text(strings.retry),
-                            ),
-                          ]
-                        : _store == null
-                        ? []
-                        : pet != null
-                        ? _home(pet)
-                        : _art != null
-                        ? _preview()
-                        : _photo != null
-                        ? _crop(_photo!)
-                        : _welcome(),
+        body: SafeArea(
+          child: Column(
+            children: [
+              if (_busy) const LinearProgressIndicator(),
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 500),
+                    child: ListView(
+                      key: ValueKey((selected, pet != null)),
+                      padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
+                      children: _storageError
+                          ? [
+                              Text(strings.storageError),
+                              FilledButton(
+                                onPressed: _busy ? null : _load,
+                                child: Text(strings.retry),
+                              ),
+                            ]
+                          : _store == null
+                          ? []
+                          : pet != null
+                          ? _home(pet)
+                          : selected != null
+                          ? _preview(selected)
+                          : _gallery(),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -307,111 +251,73 @@ class _PetScreenState extends State<PetScreen> {
         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
       );
 
-  List<Widget> _welcome() => [
-    Container(
-      height: 210,
-      decoration: BoxDecoration(
-        color: const Color(0xffe1e7d5),
-        borderRadius: BorderRadius.circular(28),
-      ),
-      child: const Center(
-        child: CircleAvatar(
-          radius: 62,
-          backgroundColor: Color(0xfff6dfbe),
-          child: Icon(Icons.pets_rounded, size: 68, color: _clay),
-        ),
-      ),
-    ),
-    const SizedBox(height: 28),
-    _heading(strings.welcome),
-    const SizedBox(height: 12),
-    Text(strings.intro, style: Theme.of(context).textTheme.bodyLarge),
-    const SizedBox(height: 24),
-    _button(strings.pick, Icons.photo_library_outlined, _pick),
-    const SizedBox(height: 14),
-    Text(strings.privacy, textAlign: TextAlign.center),
-  ];
-
-  List<Widget> _crop(PreparedPhoto photo) {
-    final crop = cropFor(photo.width, photo.height, _frame);
-    return [
-      _heading(strings.crop),
-      const SizedBox(height: 10),
-      Text(strings.cropHelp),
-      const SizedBox(height: 18),
-      ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: AspectRatio(
-          aspectRatio: 1,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final scale = constraints.maxWidth / crop.size;
-              return Stack(
-                children: [
-                  Positioned(
-                    left: -crop.x * scale,
-                    top: -crop.y * scale,
-                    width: photo.width * scale,
-                    height: photo.height * scale,
-                    child: Image.memory(photo.bytes, fit: BoxFit.fill),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-      const SizedBox(height: 12),
-      _slider(strings.zoom, _frame.zoom, 1, 3, (value) {
-        _frame = (zoom: value, x: _frame.x, y: _frame.y);
-      }),
-      if (photo.width > crop.size)
-        _slider(strings.horizontal, _frame.x, 0, 1, (value) {
-          _frame = (zoom: _frame.zoom, x: value, y: _frame.y);
-        }),
-      if (photo.height > crop.size)
-        _slider(strings.vertical, _frame.y, 0, 1, (value) {
-          _frame = (zoom: _frame.zoom, x: _frame.x, y: value);
-        }),
-      const SizedBox(height: 8),
-      _button(strings.make, Icons.auto_fix_high, _draw),
-    ];
+  void _backToGallery() {
+    setState(() {
+      _selection = null;
+      _name.clear();
+    });
   }
 
-  Widget _slider(
-    String label,
-    double value,
-    double min,
-    double max,
-    ValueChanged<double> update,
-  ) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label),
-      Semantics(
-        label: label,
-        child: Slider(
-          value: value,
-          min: min,
-          max: max,
-          onChanged: _busy ? null : (value) => setState(() => update(value)),
+  List<Widget> _gallery() => [
+    _heading(strings.welcome),
+    const SizedBox(height: 10),
+    Text(strings.intro, style: Theme.of(context).textTheme.bodyLarge),
+    const SizedBox(height: 20),
+    LayoutBuilder(
+      builder: (context, constraints) {
+        final largeText = MediaQuery.textScalerOf(context).scale(14) > 22;
+        final width = constraints.maxWidth;
+        final columns = switch (width) {
+          >= 440 when !largeText => 3,
+          >= 275 when !largeText => 2,
+          _ => 1,
+        };
+        const gap = 12.0;
+        final tileWidth = (width - gap * (columns - 1)) / columns;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final species in Species.values)
+              SizedBox(width: tileWidth, child: _galleryCard(species)),
+          ],
+        );
+      },
+    ),
+  ];
+
+  Widget _galleryCard(Species species) => Card(
+    margin: EdgeInsets.zero,
+    clipBehavior: Clip.antiAlias,
+    color: const Color(0xfff3e9d7),
+    child: InkWell(
+      onTap: _busy ? null : () => setState(() => _selection = species),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+        child: Column(
+          children: [
+            SizedBox(height: 96, child: PetPortrait(species: species)),
+            const SizedBox(height: 4),
+            Text(
+              species.label(strings),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ],
         ),
       ),
-    ],
-  );
-
-  Widget _portrait(Uint8List bytes) => ClipRRect(
-    borderRadius: BorderRadius.circular(18),
-    child: AspectRatio(
-      aspectRatio: 1,
-      child: Image.memory(bytes, fit: BoxFit.cover),
     ),
   );
 
-  List<Widget> _preview() => [
-    _heading(strings.preview),
+  List<Widget> _preview(Species species) => [
+    _heading(species.label(strings)),
     const SizedBox(height: 20),
-    _portrait(_art!),
+    Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 260),
+        child: PetPortrait(species: species),
+      ),
+    ),
     const SizedBox(height: 16),
     Form(
       key: _form,
@@ -428,20 +334,10 @@ class _PetScreenState extends State<PetScreen> {
             value == null || value.trim().isEmpty ? strings.missingName : null,
       ),
     ),
-    SegmentedButton<Species>(
-      segments: [
-        ButtonSegment(value: Species.dog, label: Text(strings.dog)),
-        ButtonSegment(value: Species.cat, label: Text(strings.cat)),
-      ],
-      selected: {_species},
-      onSelectionChanged: _busy
-          ? null
-          : (value) => setState(() => _species = value.single),
-    ),
     const SizedBox(height: 16),
     _button(strings.arrive, Icons.home_outlined, _arrive),
     TextButton(
-      onPressed: _busy ? null : () => setState(() => _art = null),
+      onPressed: _busy ? null : _backToGallery,
       child: Text(strings.edit),
     ),
   ];
@@ -484,7 +380,10 @@ class _PetScreenState extends State<PetScreen> {
                     curve: Curves.easeOutBack,
                     builder: (context, scale, child) =>
                         Transform.scale(scale: scale, child: child),
-                    child: _portrait(pet.art),
+                    child: PetPortrait(
+                      species: pet.species,
+                      previousArt: pet.art,
+                    ),
                   ),
                 ),
               ),

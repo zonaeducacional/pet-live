@@ -15,23 +15,30 @@ void main() {
 
   tearDown(() => directory.delete(recursive: true));
 
-  test('Art and latest care survive a new store instance', () async {
-    final pet = Pet(
-      name: 'Jujuba',
-      species: Species.cat,
-      art: Uint8List.fromList([3, 2, 1]),
-    );
-    final care = DateTime.utc(2026, 11, 30, 10);
-    expect(await store.load(), isNull);
-    await store.save(pet);
-    await store.save(pet.caredAt(care));
+  test(
+    'A photo save from version 0.1 retains artwork after an update',
+    () async {
+      final pet = Pet(
+        name: 'Jujuba',
+        species: Species.cat,
+        art: Uint8List.fromList([3, 2, 1]),
+      );
+      final care = DateTime.utc(2026, 11, 30, 10);
+      expect(await store.load(), isNull);
+      await File('${directory.path}/pet.json').writeAsString(
+        '{"version":1,"name":"Jujuba","species":"cat","art":"AwIB","lastCare":null}',
+      );
+      final original = (await store.load())!;
+      expect(original.art, pet.art);
+      await store.save(original.caredAt(care));
 
-    final restored = (await PetStore(directory).load())!;
-    expect(restored.name, pet.name);
-    expect(restored.species, pet.species);
-    expect(restored.art, pet.art);
-    expect(restored.lastCare, care);
-  });
+      final restored = (await PetStore(directory).load())!;
+      expect(restored.name, pet.name);
+      expect(restored.species, pet.species);
+      expect(restored.art, pet.art);
+      expect(restored.lastCare, care);
+    },
+  );
 
   test(
     'Abandoned writes are cleaned up and removal clears local data',

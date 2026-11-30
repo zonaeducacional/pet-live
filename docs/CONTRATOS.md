@@ -1,6 +1,8 @@
 # Contratos do MVP
 
-- `normalizePhoto` normaliza a orientação e reduz a imagem de entrada.
-- `drawPet` recebe a imagem normalizada e um enquadramento e devolve PNG.
-- `PetStore` lê, grava e remove o save que reúne metadados e PNG.
+- `Species` fornece identificadores persistentes para as opções de adoção.
+- `PetPortrait` desenha o retrato de uma espécie ou exibe o PNG de um save
+  anterior à galeria.
+- `PetStore` lê, grava e remove o save que reúne espécie, nome e último
+  carinho. Saves antigos também podem conter a ilustração original.
 - O canal Android `pet_virtual/storage` devolve o caminho privado sem backup.

@@ -2,19 +2,31 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-enum Species { dog, cat }
+enum Species {
+  dog,
+  cat,
+  bird,
+  hen,
+  jaguar,
+  meerkat,
+  panda,
+  monkey,
+  rabbit,
+  capybara,
+  fox,
+}
 
 class Pet {
   const Pet({
     required this.name,
     required this.species,
-    required this.art,
+    this.art,
     this.lastCare,
   });
 
   final String name;
   final Species species;
-  final Uint8List art;
+  final Uint8List? art;
   final DateTime? lastCare;
 
   Pet caredAt(DateTime time) =>
@@ -35,10 +47,11 @@ class PetStore {
       throw const FormatException('Unknown save version');
     }
     final lastCare = json['lastCare'] as String?;
+    final illustration = json['art'] as String?;
     return Pet(
       name: json['name'] as String,
       species: Species.values.byName(json['species'] as String),
-      art: base64Decode(json['art'] as String),
+      art: illustration == null ? null : base64Decode(illustration),
       lastCare: lastCare == null ? null : DateTime.parse(lastCare),
     );
   }
@@ -50,7 +63,10 @@ class PetStore {
           'version': 1,
           'name': pet.name,
           'species': pet.species.name,
-          'art': base64Encode(pet.art),
+          'art': switch (pet.art) {
+            final bytes? => base64Encode(bytes),
+            null => null,
+          },
           'lastCare': pet.lastCare?.toIso8601String(),
         }),
         flush: true,

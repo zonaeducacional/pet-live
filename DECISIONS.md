@@ -23,3 +23,10 @@
 - As fases se inspiram na espécie, com duração ajustada ao jogo.
 - Uma futura exportação manual pode incluir a ilustração e o estado salvo.
   A foto original permanece na galeria.
+
+## Galeria de adoção
+
+- A galeria substitui a importação de foto. Os retratos vetoriais são
+  desenhados pelo Flutter. As opções extras são coelho, capivara e raposa.
+- Cada adoção guarda a espécie e os cuidados. Se o save contém uma
+  ilustração da versão inicial, o app continua exibindo esse retrato.

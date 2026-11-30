@@ -1,12 +1,9 @@
 # Teste em Android
 
-1. Instale o APK. Disponibilize fotos locais de um cão e de um gato e ative
-   o modo avião antes da primeira abertura.
-2. Cancele uma seleção. Selecione uma foto vertical. Desloque o quadrado e
-   aproxime. Confira se a prévia respeita a seleção e registre aparelho e tempo.
-3. Mostre a ilustração sem a foto ao dono e anote se reconheceu o animal
-   e que marcas ajudaram. Repita com o outro animal e com luz diferente.
-4. Salve, toque para fazer carinho, force a parada e abra novamente.
-   Confira nome, desenho e horário do carinho.
-5. Remova o bichinho, reabra e confira que voltou ao início. Confirme que
-   a foto da galeria continua disponível.
+1. Instale o APK e ative o modo avião antes de abrir.
+2. Percorra a galeria. Confira as onze opções e se cada retrato é legível.
+3. Escolha o Caramelo. Volte à galeria, escolha outro animal, dê um nome e salve.
+4. Faça carinho, force a parada e abra novamente. Confira espécie, nome e horário.
+5. Remova com confirmação e verifique o retorno à galeria.
+6. Em outro teste, salve um pet por foto na versão 0.1 antes de instalar
+   a atualização. Abra a versão 0.2 e confira o mesmo retrato e os cuidados.

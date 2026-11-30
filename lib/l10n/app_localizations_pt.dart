@@ -15,36 +15,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get title => 'Retrato Pet';
 
   @override
-  String get welcome => 'Seu bichinho, em desenho';
+  String get welcome => 'Escolha seu bichinho';
 
   @override
-  String get intro =>
-      'Escolha uma foto de um cão ou gato e prepare um cantinho para ele.';
-
-  @override
-  String get pick => 'Escolher da galeria';
-
-  @override
-  String get privacy => 'A ilustração e os cuidados ficam neste aparelho.';
-
-  @override
-  String get crop => 'Enquadre seu bichinho';
-
-  @override
-  String get cropHelp =>
-      'Aproxime e mova a foto para deixar o bichinho dentro do quadrado.';
-
-  @override
-  String get zoom => 'Aproximação';
-
-  @override
-  String get horizontal => 'Posição horizontal';
-
-  @override
-  String get vertical => 'Posição vertical';
-
-  @override
-  String get make => 'Gerar desenho';
+  String get intro => 'Toque em um bichinho para adotá-lo.';
 
   @override
   String get preview => 'Conheça seu bichinho';
@@ -56,7 +30,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get missingName => 'Digite um nome.';
 
   @override
-  String get dog => 'Cão';
+  String get dog => 'Caramelo brasileiro';
 
   @override
   String get cat => 'Gato';
@@ -65,7 +39,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get arrive => 'Levar para o cantinho';
 
   @override
-  String get edit => 'Ajustar enquadramento';
+  String get edit => 'Voltar à galeria';
 
   @override
   String get habitat => 'Cantinho da janela';
@@ -89,20 +63,41 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get confirm =>
-      'A ilustração e os cuidados deste bichinho serão apagados do app.';
+      'O bichinho e os cuidados salvos serão apagados deste aparelho.';
 
   @override
   String get cancel => 'Cancelar';
-
-  @override
-  String get photoError => 'Não foi possível abrir esta foto. Escolha outra.';
-
-  @override
-  String get drawError => 'Não foi possível gerar o desenho. Tente novamente.';
 
   @override
   String get storageError => 'Não foi possível acessar os dados do bichinho.';
 
   @override
   String get retry => 'Tentar novamente';
+
+  @override
+  String get bird => 'Passarinho';
+
+  @override
+  String get hen => 'Galinha';
+
+  @override
+  String get jaguar => 'Onça';
+
+  @override
+  String get meerkat => 'Suricato';
+
+  @override
+  String get panda => 'Panda';
+
+  @override
+  String get monkey => 'Macaquinho';
+
+  @override
+  String get rabbit => 'Coelho';
+
+  @override
+  String get capybara => 'Capivara';
+
+  @override
+  String get fox => 'Raposa';
 }
