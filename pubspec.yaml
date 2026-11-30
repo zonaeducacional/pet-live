@@ -1,0 +1,29 @@
+name: pet_virtual
+description: Bichinho virtual que nasce de uma foto, no próprio aparelho.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  cupertino_ui: ^1.1.7
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  image: ^4.13.1
+  image_picker: ^1.2.4
+  intl: any
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  image_picker_platform_interface: ^2.11.2
+
+flutter:
+  uses-material-design: true
+  generate: true
