@@ -1,7 +1,7 @@
 name: pet_virtual
 description: Bichinho virtual adotado de uma galeria que funciona offline.
 publish_to: none
-version: 0.3.0+3
+version: 0.10.1+12
 
 environment:
   sdk: ^3.13.0

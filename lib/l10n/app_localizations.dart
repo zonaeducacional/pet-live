@@ -98,8 +98,194 @@ abstract class AppLocalizations {
   /// No description provided for @title.
   ///
   /// In pt, this message translates to:
-  /// **'Retrato Pet'**
+  /// **'Pet Live'**
   String get title;
+
+  /// No description provided for @caregiverName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do cuidador'**
+  String get caregiverName;
+
+  /// No description provided for @yourName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu nome (opcional)'**
+  String get yourName;
+
+  /// No description provided for @saveName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar nome'**
+  String get saveName;
+
+  /// No description provided for @caregiverGreeting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Olá, {name}!'**
+  String caregiverGreeting(String name);
+
+  /// No description provided for @firstVisitTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como posso chamar você?'**
+  String get firstVisitTitle;
+
+  /// No description provided for @firstVisitDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se quiser, deixe seu nome para os bichinhos chamarem você.'**
+  String get firstVisitDescription;
+
+  /// No description provided for @skipCaregiver.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get skipCaregiver;
+
+  /// No description provided for @petIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Olá! Eu sou {pet}!'**
+  String petIntroduction(String pet);
+
+  /// No description provided for @personalPetIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Olá, {caregiver}! Eu sou {pet}!'**
+  String personalPetIntroduction(String caregiver, String pet);
+
+  /// No description provided for @petCareTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como cuidar de mim'**
+  String get petCareTitle;
+
+  /// No description provided for @petCareFood.
+  ///
+  /// In pt, this message translates to:
+  /// **'🥣 Quando eu estiver com fome, toque em Alimentar.'**
+  String get petCareFood;
+
+  /// No description provided for @petCareCompany.
+  ///
+  /// In pt, this message translates to:
+  /// **'💛 Toque em mim para fazer carinho ou escolha uma brincadeira quando eu quiser companhia.'**
+  String get petCareCompany;
+
+  /// No description provided for @petCareRest.
+  ///
+  /// In pt, this message translates to:
+  /// **'😴 Quando eu estiver com sono, toque em Dormir. Depois de descansar, eu acordo sozinho.'**
+  String get petCareRest;
+
+  /// No description provided for @letsGo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vamos lá'**
+  String get letsGo;
+
+  /// No description provided for @revisitIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre meu bichinho'**
+  String get revisitIntroduction;
+
+  /// No description provided for @dogIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou um Caramelo brasileiro. Moro num quintal e gosto de explorar cada cantinho.'**
+  String get dogIntroduction;
+
+  /// No description provided for @catIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou um gato de casa. Meu cantinho favorito fica perto da janela, onde posso observar tudo e tirar um cochilo.'**
+  String get catIntroduction;
+
+  /// No description provided for @birdIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou um passarinho. Moro numa clareira entre árvores, onde gosto de cantar de manhã.'**
+  String get birdIntroduction;
+
+  /// No description provided for @henIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou uma galinha. Moro num galinheiro e adoro ciscar pelo terreiro.'**
+  String get henIntroduction;
+
+  /// No description provided for @jaguarIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou uma onça-pintada. Moro na floresta brasileira, entre árvores altas e sombras frescas.'**
+  String get jaguarIntroduction;
+
+  /// No description provided for @meerkatIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou um suricato. Moro no Kalahari e gosto de ficar de pé para ver o que acontece ao redor.'**
+  String get meerkatIntroduction;
+
+  /// No description provided for @pandaIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou um panda. Moro num bosque de bambu e gosto de passar o tempo entre as folhas.'**
+  String get pandaIntroduction;
+
+  /// No description provided for @monkeyIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou um macaquinho. Moro na copa das árvores e adoro explorar os galhos.'**
+  String get monkeyIntroduction;
+
+  /// No description provided for @rabbitIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou um coelho. Moro num prado e uso minhas orelhas compridas para escutar o que acontece por perto.'**
+  String get rabbitIntroduction;
+
+  /// No description provided for @capybaraIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou uma capivara. Moro à beira da água no Pantanal e gosto de descansar perto da margem.'**
+  String get capybaraIntroduction;
+
+  /// No description provided for @foxIntroduction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sou uma raposa. Moro num bosque de folhas douradas, onde caminho de mansinho.'**
+  String get foxIntroduction;
+
+  /// No description provided for @adoptPet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adotar um bichinho'**
+  String get adoptPet;
+
+  /// No description provided for @backToClearing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar à clareira'**
+  String get backToClearing;
+
+  /// No description provided for @myPets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meus bichinhos'**
+  String get myPets;
+
+  /// No description provided for @adoptAnother.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adotar outro bichinho'**
+  String get adoptAnother;
+
+  /// No description provided for @backToPets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar aos meus bichinhos'**
+  String get backToPets;
 
   /// No description provided for @welcome.
   ///
@@ -170,8 +356,116 @@ abstract class AppLocalizations {
   /// No description provided for @cared.
   ///
   /// In pt, this message translates to:
-  /// **'Carinho recebido!'**
+  /// **'Ficou feliz com o carinho!'**
   String get cared;
+
+  /// No description provided for @wantsCompany.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quer companhia.'**
+  String get wantsCompany;
+
+  /// No description provided for @tired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Está com sono.'**
+  String get tired;
+
+  /// No description provided for @allWell.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo bem por aqui.'**
+  String get allWell;
+
+  /// No description provided for @reminder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete diário'**
+  String get reminder;
+
+  /// No description provided for @reminderOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'O lembrete diário está desligado.'**
+  String get reminderOff;
+
+  /// No description provided for @reminderOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete diário agendado para {time}.'**
+  String reminderOn(String time);
+
+  /// No description provided for @reminderApproximate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete por volta de {time}. O Android pode atrasar o aviso.'**
+  String reminderApproximate(String time);
+
+  /// No description provided for @reminderWhenNeeded.
+  ///
+  /// In pt, this message translates to:
+  /// **'O aviso diário só aparece quando há bichinhos acordados precisando de cuidados.'**
+  String get reminderWhenNeeded;
+
+  /// No description provided for @allowExactReminder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permitir horário exato'**
+  String get allowExactReminder;
+
+  /// No description provided for @testReminderSound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Testar som'**
+  String get testReminderSound;
+
+  /// No description provided for @reminderTestPosted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificação de teste enviada. Se não ouviu, confira o som no Android.'**
+  String get reminderTestPosted;
+
+  /// No description provided for @reminderTestSilent.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Android está configurado para mostrar este aviso sem som.'**
+  String get reminderTestSilent;
+
+  /// No description provided for @reminderSoundSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações'**
+  String get reminderSoundSettings;
+
+  /// No description provided for @disableReminder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligar'**
+  String get disableReminder;
+
+  /// No description provided for @chooseReminderTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher horário'**
+  String get chooseReminderTime;
+
+  /// No description provided for @reminderPermission.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permita as notificações do Pet Live para usar o lembrete.'**
+  String get reminderPermission;
+
+  /// No description provided for @reminderUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível configurar o lembrete.'**
+  String get reminderUnavailable;
+
+  /// No description provided for @hungry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Está com fome.'**
+  String get hungry;
 
   /// No description provided for @lastCare.
   ///
@@ -182,7 +476,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstCare.
   ///
   /// In pt, this message translates to:
-  /// **'Toque no bichinho para fazer carinho.'**
+  /// **'Toque para fazer carinho ou deslize para o bichinho seguir seu dedo.'**
   String get firstCare;
 
   /// No description provided for @remove.
@@ -296,7 +590,7 @@ abstract class AppLocalizations {
   /// No description provided for @fed.
   ///
   /// In pt, this message translates to:
-  /// **'Comida no potinho!'**
+  /// **'Comeu e ficou satisfeito!'**
   String get fed;
 
   /// No description provided for @played.
@@ -416,13 +710,13 @@ abstract class AppLocalizations {
   /// No description provided for @musicOn.
   ///
   /// In pt, this message translates to:
-  /// **'Ligar música'**
+  /// **'Ligar som'**
   String get musicOn;
 
   /// No description provided for @musicOff.
   ///
   /// In pt, this message translates to:
-  /// **'Silenciar música'**
+  /// **'Silenciar som'**
   String get musicOff;
 
   /// No description provided for @musicUnavailable.
@@ -430,6 +724,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Música indisponível'**
   String get musicUnavailable;
+
+  /// No description provided for @fireflyGame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vaga-lumes'**
+  String get fireflyGame;
+
+  /// No description provided for @toyGame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brinquedo de papel'**
+  String get toyGame;
+
+  /// No description provided for @fireflyHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque nas cinco luzes que aparecem pelo cantinho.'**
+  String get fireflyHelp;
+
+  /// No description provided for @toyHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste o brinquedo até cada marca ou toque na marca para chamar o bichinho.'**
+  String get toyHelp;
+
+  /// No description provided for @catchFirefly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pegar vaga-lume'**
+  String get catchFirefly;
+
+  /// No description provided for @leadToy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Levar o brinquedo até a marca'**
+  String get leadToy;
+
+  /// No description provided for @paperToy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brinquedo para arrastar'**
+  String get paperToy;
+
+  /// No description provided for @activityDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brincadeira concluída!'**
+  String get activityDone;
+
+  /// No description provided for @activityFinish.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar ao cantinho'**
+  String get activityFinish;
+
+  /// No description provided for @activityProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} de {goal}'**
+  String activityProgress(int count, int goal);
 }
 
 class _AppLocalizationsDelegate

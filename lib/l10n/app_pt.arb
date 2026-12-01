@@ -1,6 +1,46 @@
 {
   "@@locale": "pt",
-  "title": "Retrato Pet",
+  "title": "Pet Live",
+  "caregiverName": "Nome do cuidador",
+  "yourName": "Seu nome (opcional)",
+  "saveName": "Salvar nome",
+  "caregiverGreeting": "Olá, {name}!",
+  "@caregiverGreeting": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "firstVisitTitle": "Como posso chamar você?",
+  "firstVisitDescription": "Se quiser, deixe seu nome para os bichinhos chamarem você.",
+  "skipCaregiver": "Agora não",
+  "petIntroduction": "Olá! Eu sou {pet}!",
+  "@petIntroduction": {"placeholders": {"pet": {"type": "String"}}},
+  "personalPetIntroduction": "Olá, {caregiver}! Eu sou {pet}!",
+  "@personalPetIntroduction": {
+    "placeholders": {"caregiver": {"type": "String"}, "pet": {"type": "String"}}
+  },
+  "petCareTitle": "Como cuidar de mim",
+  "petCareFood": "🥣 Quando eu estiver com fome, toque em Alimentar.",
+  "petCareCompany": "💛 Toque em mim para fazer carinho ou escolha uma brincadeira quando eu quiser companhia.",
+  "petCareRest": "😴 Quando eu estiver com sono, toque em Dormir. Depois de descansar, eu acordo sozinho.",
+  "letsGo": "Vamos lá",
+  "revisitIntroduction": "Sobre meu bichinho",
+  "dogIntroduction": "Sou um Caramelo brasileiro. Moro num quintal e gosto de explorar cada cantinho.",
+  "catIntroduction": "Sou um gato de casa. Meu cantinho favorito fica perto da janela, onde posso observar tudo e tirar um cochilo.",
+  "birdIntroduction": "Sou um passarinho. Moro numa clareira entre árvores, onde gosto de cantar de manhã.",
+  "henIntroduction": "Sou uma galinha. Moro num galinheiro e adoro ciscar pelo terreiro.",
+  "jaguarIntroduction": "Sou uma onça-pintada. Moro na floresta brasileira, entre árvores altas e sombras frescas.",
+  "meerkatIntroduction": "Sou um suricato. Moro no Kalahari e gosto de ficar de pé para ver o que acontece ao redor.",
+  "pandaIntroduction": "Sou um panda. Moro num bosque de bambu e gosto de passar o tempo entre as folhas.",
+  "monkeyIntroduction": "Sou um macaquinho. Moro na copa das árvores e adoro explorar os galhos.",
+  "rabbitIntroduction": "Sou um coelho. Moro num prado e uso minhas orelhas compridas para escutar o que acontece por perto.",
+  "capybaraIntroduction": "Sou uma capivara. Moro à beira da água no Pantanal e gosto de descansar perto da margem.",
+  "foxIntroduction": "Sou uma raposa. Moro num bosque de folhas douradas, onde caminho de mansinho.",
+  "adoptPet": "Adotar um bichinho",
+  "backToClearing": "Voltar à clareira",
+  "myPets": "Meus bichinhos",
+  "adoptAnother": "Adotar outro bichinho",
+  "backToPets": "Voltar aos meus bichinhos",
   "welcome": "Escolha seu bichinho",
   "intro": "Toque em um bichinho para adotá-lo.",
   "preview": "Conheça seu bichinho",
@@ -12,9 +52,29 @@
   "edit": "Voltar à galeria",
   "habitat": "Cantinho da janela",
   "care": "Fazer carinho",
-  "cared": "Carinho recebido!",
+  "cared": "Ficou feliz com o carinho!",
+  "wantsCompany": "Quer companhia.",
+  "tired": "Está com sono.",
+  "allWell": "Tudo bem por aqui.",
+  "reminder": "Lembrete diário",
+  "reminderOff": "O lembrete diário está desligado.",
+  "reminderOn": "Lembrete diário agendado para {time}.",
+  "@reminderOn": {"placeholders": {"time": {"type": "String"}}},
+  "reminderApproximate": "Lembrete por volta de {time}. O Android pode atrasar o aviso.",
+  "@reminderApproximate": {"placeholders": {"time": {"type": "String"}}},
+  "reminderWhenNeeded": "O aviso diário só aparece quando há bichinhos acordados precisando de cuidados.",
+  "allowExactReminder": "Permitir horário exato",
+  "testReminderSound": "Testar som",
+  "reminderTestPosted": "Notificação de teste enviada. Se não ouviu, confira o som no Android.",
+  "reminderTestSilent": "O Android está configurado para mostrar este aviso sem som.",
+  "reminderSoundSettings": "Configurações",
+  "disableReminder": "Desligar",
+  "chooseReminderTime": "Escolher horário",
+  "reminderPermission": "Permita as notificações do Pet Live para usar o lembrete.",
+  "reminderUnavailable": "Não foi possível configurar o lembrete.",
+  "hungry": "Está com fome.",
   "lastCare": "Último carinho em {date}, às {time}",
-  "firstCare": "Toque no bichinho para fazer carinho.",
+  "firstCare": "Toque para fazer carinho ou deslize para o bichinho seguir seu dedo.",
   "remove": "Remover bichinho",
   "confirm": "O bichinho e os cuidados salvos serão apagados deste aparelho.",
   "cancel": "Cancelar",
@@ -33,7 +93,7 @@
   "play": "Brincar",
   "sleep": "Dormir",
   "wake": "Acordar",
-  "fed": "Comida no potinho!",
+  "fed": "Comeu e ficou satisfeito!",
   "played": "Hora da brincadeira!",
   "sleeping": "Descansando no cantinho.",
   "awake": "Acordou!",
@@ -63,7 +123,27 @@
       }
     }
   },
-  "musicOn": "Ligar música",
-  "musicOff": "Silenciar música",
-  "musicUnavailable": "Música indisponível"
+  "musicOn": "Ligar som",
+  "musicOff": "Silenciar som",
+  "musicUnavailable": "Música indisponível",
+  "fireflyGame": "Vaga-lumes",
+  "toyGame": "Brinquedo de papel",
+  "fireflyHelp": "Toque nas cinco luzes que aparecem pelo cantinho.",
+  "toyHelp": "Arraste o brinquedo até cada marca ou toque na marca para chamar o bichinho.",
+  "catchFirefly": "Pegar vaga-lume",
+  "leadToy": "Levar o brinquedo até a marca",
+  "paperToy": "Brinquedo para arrastar",
+  "activityDone": "Brincadeira concluída!",
+  "activityFinish": "Voltar ao cantinho",
+  "activityProgress": "{count} de {goal}",
+  "@activityProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  }
 }

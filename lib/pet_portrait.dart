@@ -20,6 +20,20 @@ extension SpeciesLabel on Species {
     Species.fox => strings.fox,
   };
 
+  String introduction(AppLocalizations strings) => switch (this) {
+    Species.dog => strings.dogIntroduction,
+    Species.cat => strings.catIntroduction,
+    Species.bird => strings.birdIntroduction,
+    Species.hen => strings.henIntroduction,
+    Species.jaguar => strings.jaguarIntroduction,
+    Species.meerkat => strings.meerkatIntroduction,
+    Species.panda => strings.pandaIntroduction,
+    Species.monkey => strings.monkeyIntroduction,
+    Species.rabbit => strings.rabbitIntroduction,
+    Species.capybara => strings.capybaraIntroduction,
+    Species.fox => strings.foxIntroduction,
+  };
+
   String habitatLabel(AppLocalizations strings) => switch (this) {
     Species.dog => strings.backyard,
     Species.cat => strings.habitat,

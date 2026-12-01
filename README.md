@@ -1,8 +1,10 @@
-# Retrato Pet
+# Pet Live
 
-Jogo Android offline para adotar um bichinho ilustrado, escolher o nome e
-cuidar dele em seu habitat de colagem. Carinho, alimentação e brincadeira
-contam para a evolução de filhote até adulto.
+Jogo Android offline para adotar e cuidar de vários bichinhos.
+A clareira reúne as 11 opções de adoção. No cantinho, cada bichinho tem um
+modelo 3D, reações aos cuidados e uma rotina própria de alimentação, companhia
+e sono. A coleção e o nome do cuidador ficam salvos no aparelho.
+
 [Spec Kit](specs/003-cantinho-vivo/spec.md).
 
 ## Rodar
