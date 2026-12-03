@@ -101,6 +101,12 @@ abstract class AppLocalizations {
   /// **'Pet Live'**
   String get title;
 
+  /// No description provided for @dedication.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pet Live é um presente de fim de ano para os meus alunos do 6º ano. 2026. Professor Sérgio Araújo.'**
+  String get dedication;
+
   /// No description provided for @caregiverName.
   ///
   /// In pt, this message translates to:

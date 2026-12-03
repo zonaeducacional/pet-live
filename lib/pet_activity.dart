@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
+import 'pet_footer.dart';
 import 'pet_scene.dart';
 import 'pet_store.dart';
 
@@ -73,6 +74,7 @@ class _PetActivityScreenState extends State<PetActivityScreen> {
     final strings = AppLocalizations.of(context)!;
     final title = _isToy ? strings.toyGame : strings.fireflyGame;
     return Scaffold(
+      bottomNavigationBar: const PetFooter(),
       appBar: AppBar(title: Text(title)),
       body: SafeArea(
         child: Center(

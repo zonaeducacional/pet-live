@@ -15,6 +15,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get title => 'Pet Live';
 
   @override
+  String get dedication =>
+      'Pet Live é um presente de fim de ano para os meus alunos do 6º ano. 2026. Professor Sérgio Araújo.';
+
+  @override
   String get caregiverName => 'Nome do cuidador';
 
   @override

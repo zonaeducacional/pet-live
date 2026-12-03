@@ -14,6 +14,7 @@ import 'pet_portrait.dart';
 import 'pet_scene.dart';
 import 'background_music.dart';
 import 'l10n/app_localizations.dart';
+import 'pet_footer.dart';
 import 'pet_store.dart';
 
 void main() => runApp(const PetApp());
@@ -542,6 +543,7 @@ class _PetScreenState extends State<PetScreen> {
         if (!didPop && canGoBack && !_busy) _goBack();
       },
       child: Scaffold(
+        bottomNavigationBar: const PetFooter(),
         backgroundColor: canGoBack ? _cream : _clearingBackground,
         appBar: AppBar(
           backgroundColor: canGoBack ? _cream : _clearingBackground,

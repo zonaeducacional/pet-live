@@ -121,3 +121,15 @@
 
 - A barra superior e o corpo da abertura usam verde-sálvia claro uniforme.
   A clareira ilustrada e as telas internas conservam suas cores.
+
+### Dedicatória de fim de ano (0.10.2)
+
+- A clareira, a coleção, a galeria, a prévia, o cantinho e os dois
+  minijogos exibem a mesma dedicatória no rodapé: “Pet Live é um presente
+  de fim de ano para os meus alunos do 6º ano. 2026. Professor Sérgio
+  Araújo.”
+- O rodapé respeita a área segura do Android e permite a quebra de linhas
+  em telas estreitas. O conteúdo e os controles continuam acessíveis
+  pela rolagem. Durante a digitação, o rodapé cede espaço ao teclado.
+- A release v0.10.2 inclui a dedicatória nas notas e disponibiliza o APK
+  Android atualizado para download público.

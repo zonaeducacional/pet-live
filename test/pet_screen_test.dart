@@ -1,8 +1,14 @@
 import 'dart:io';
 
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pet_virtual/l10n/app_localizations.dart';
+import 'package:pet_virtual/pet_footer.dart';
 import 'package:pet_virtual/pet_model_3d.dart';
 import 'package:pet_virtual/main.dart';
 import 'package:pet_virtual/pet_clearing.dart';
@@ -11,6 +17,56 @@ import 'package:pet_virtual/pet_scene.dart';
 import 'package:pet_virtual/pet_store.dart';
 
 void main() {
+  testWidgets('Dedication wraps above the system inset on a narrow screen', (
+    tester,
+  ) async {
+    const footer = PetFooter();
+    const safeBottom = 24.0;
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.padding = const FakeViewPadding(bottom: safeBottom);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(2)),
+          child: child!,
+        ),
+        home: const Scaffold(bottomNavigationBar: footer),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final text = find.descendant(
+      of: find.byWidget(footer),
+      matching: find.byType(Text),
+    );
+    final bounds = tester.getRect(text);
+    expect(text.hitTestable(), findsOneWidget);
+    expect(bounds.height, greaterThan(48));
+    expect(bounds.left, greaterThanOrEqualTo(0));
+    expect(bounds.right, lessThanOrEqualTo(320));
+    expect(bounds.bottom, lessThanOrEqualTo(640 - safeBottom));
+    expect(tester.takeException(), isNull);
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+    await tester.pump();
+    expect(text, findsNothing);
+
+    tester.view.resetViewInsets();
+    await tester.pump();
+    expect(text.hitTestable(), findsOneWidget);
+  });
+
   testWidgets('Creates a pet from the gallery, restores care, and removes it', (
     tester,
   ) async {
@@ -79,6 +135,18 @@ void main() {
       fail('Timed out waiting for local storage');
     }
 
+    void expectDedication() {
+      expect(
+        find
+            .text(
+              'Pet Live é um presente de fim de ano para os meus alunos do 6º ano. '
+              '2026. Professor Sérgio Araújo.',
+            )
+            .hitTestable(),
+        findsOneWidget,
+      );
+    }
+
     await tester.pumpWidget(const PetApp());
     await finishIo();
     Future<void> scrollTo(Finder finder) async {
@@ -104,6 +172,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 350));
     await finishIo();
     expect(find.text('Olá, Marina!'), findsOneWidget);
+    expectDedication();
     expect(await tester.runAsync(store.loadCaregiver), 'Marina');
 
     await tester.tap(find.byTooltip('Lembrete diário'));
@@ -166,6 +235,7 @@ void main() {
       const Color(0xfffaf3e6),
     );
     expect(find.text('Escolha seu bichinho'), findsOneWidget);
+    expectDedication();
     expect(find.byType(Card), findsNWidgets(11));
     await tester.tap(find.byTooltip('Silenciar som'));
     await tester.pump();
@@ -173,6 +243,7 @@ void main() {
     expect(find.byTooltip('Ligar som'), findsOneWidget);
     await tapVisible(find.text('Caramelo brasileiro'));
     expect(find.byTooltip('Voltar à galeria'), findsOneWidget);
+    expectDedication();
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Escolha seu bichinho'), findsOneWidget);
@@ -189,6 +260,7 @@ void main() {
     await tester.tap(find.text('Vamos lá'));
     await tester.pumpAndSettle();
     expect(find.text('Jujuba'), findsOneWidget);
+    expectDedication();
     expect(find.text('Está com fome.'), findsOneWidget);
     expect((await tester.runAsync(store.load))!.first.species, Species.panda);
     final scene = find.byType(PetScene);
@@ -223,6 +295,7 @@ void main() {
     await tapVisible(find.text('Vaga-lumes'));
     await tester.pumpAndSettle();
     final light = find.byTooltip('Pegar vaga-lume');
+    expectDedication();
     await tester.tap(light);
     await tester.pump();
     expect(find.text('1 de 5'), findsOneWidget);
@@ -248,6 +321,7 @@ void main() {
     await tapVisible(find.text('Brinquedo de papel'));
     await tester.pumpAndSettle();
     final mark = find.byTooltip('Levar o brinquedo até a marca');
+    expectDedication();
     final toy = find.byIcon(Icons.toys_rounded);
     await tester.drag(toy, const Offset(36, 0));
     await tester.pump();
@@ -277,6 +351,7 @@ void main() {
     expect(find.text('Brinquedo de papel'), findsNothing);
     await tapVisible(find.byTooltip('Voltar aos meus bichinhos'));
     expect(find.text('Meus bichinhos'), findsOneWidget);
+    expectDedication();
     await tapVisible(find.text('Adotar outro bichinho'));
     await tapVisible(find.text('Caramelo brasileiro'));
     await scrollTo(name);
